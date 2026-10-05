@@ -1,5 +1,10 @@
 # User Workflow
 
+In the deployed setup, the PC runs execution and hosts the phone API. Mobile changes commit
+to private Supabase state and the PC consumes them; the laptop can be off. Use the existing
+Tailscale HTTPS origin. Confirm today's release/session and current PC readiness, not a
+historical enabled screenshot. See [Supabase Deployment](Supabase-Deployment).
+
 The normal workflow narrows candidates before any execution intent exists.
 
 1. Refresh or inspect cached market data and Health.
@@ -9,16 +14,33 @@ The normal workflow narrows candidates before any execution intent exists.
 5. Promote it to Buylist when planning is ready.
 6. Review the 24 ORB combinations or run the optimized pre-market selector.
 7. Activate the selected plan for Buy Today.
-8. Treat board gestures as revision-fenced requests, not fills.
-9. Let the runtime and broker reconciliation own pending/open/closed lifecycle
+8. Let a fresh post-range KIS trade above both ORB high and breakout confirm the
+   plan; the runtime then submits a passive limit at the configured execution
+   price while the market remains above it.
+9. Treat board gestures, breakout confirmation, and broker acceptance as
+   distinct from a fill.
+10. Let the runtime and broker reconciliation own pending/open/closed lifecycle
    changes.
-10. Monitor position, partial-exit, stop, and final-exit evidence in Buy Board,
+11. Monitor position, partial-exit, stop, and final-exit evidence in Buy Board,
     Health, and the event journal.
 
 During regular market hours, non-execution-owner planning changes are locked;
 authorized intervention commands are routed through the operator command path.
 Published plan immutability and account ownership remain enforced.
 
-No fixed profit target is used for active ORB management. The trigger is the
-higher of ORB high and buffered structural breakout; exits follow the rulebook
-and broker-confirmed state.
+On the connected phone/PWA, an allowed action changes the local display
+immediately while saving. Wait for the canonical success or queued result; a
+failure rolls back and shows its reason. Other web and desktop screens update
+automatically through invalidations/change pulses, so do not use reload or
+repeat-clicking as confirmation. Operator Control authorizes the instruction;
+only the `ACTIVE` Execution Owner can cross the broker boundary.
+
+No fixed profit target is used for active ORB management. Confirmation is a
+fresh trade strictly above `max(orb_high, breakout_price)`; the passive order
+rests at ORB high by default and fills only on broker evidence. A later,
+strictly higher-scoring ORB may replace a completely unfilled working order
+through strict cancel-then-replace. Exits follow the rulebook and
+broker-confirmed state.
+
+See [Current Order Logic](https://github.com/cafe-auvers/quant_app/blob/master/docs/current_order_logic.md).
+For cross-device confirmation semantics, see [Web/PWA Operator Synchronization](https://github.com/cafe-auvers/quant_app/blob/master/docs/web_operator_sync.md).

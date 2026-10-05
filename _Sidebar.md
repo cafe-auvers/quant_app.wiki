@@ -1,6 +1,8 @@
 ## Quant App
 
 - [Home](Home)
+- [Supabase Deployment](Supabase-Deployment)
+- [Project Tour](https://github.com/cafe-auvers/quant_app/blob/master/docs/project_tour.md)
 - [Quick Start](Quick-Start)
 - [System Overview](System-Overview)
 - [Architecture](Architecture)
@@ -12,7 +14,9 @@
 - [Scanner and Charts](Scanner-and-Charts)
 - [Market Data and Database](Market-Data-and-Database)
 - [Synchronization](Synchronization)
+- [Web/PWA Operator Synchronization](https://github.com/cafe-auvers/quant_app/blob/master/docs/web_operator_sync.md)
 - [KIS API Integration](KIS-API-Integration)
+- [Current Order Logic](https://github.com/cafe-auvers/quant_app/blob/master/docs/current_order_logic.md)
 - [Order Lifecycle](Order-Lifecycle)
 - [Risk and Safety Controls](Risk-and-Safety-Controls)
 - [Background Jobs and Automation](Background-Jobs-and-Automation)
