@@ -42,7 +42,9 @@ If Supabase is unavailable, shared writes and new entries fail closed.
 The approved deployed release is
 `7ea107ece347ad41d954e8d2a533ef7d740a2f3f`. The operator approved the
 2026-10-05 deployment; the PC reported `ACTIVE` and executor readiness passed.
-Fresh manual arming is required after this release change.
+The operator manually armed the new release. Verification at 20:56 KST confirmed
+live execution enabled and effective for the 2026-10-05 session, with 13 Buy Today
+plans. Future release changes require fresh manual arming.
 This dated snapshot does not certify future sessions, actual fills, or new
 qualification of Gates 2–5. Recheck current release/session, broker truth,
 quotes, plan, ownership, and risk/capital gates before trading.
@@ -60,7 +62,8 @@ Passive Gate 2/3/4 collectors now run on the PC alongside live trading, using
 the existing feed and copied inputs. The collectors have no production broker,
 transport, database, or lease access. Their dated report updates every ten
 seconds under `quant_evidence/live_checks_20261005/session/checks_report.json`.
-Startup verification found zero collector errors or dropped batches.
+Verification found zero collector errors or dropped batches, and the collector
+recorded the actual `MANUAL_ARM` event.
 These diagnostics explicitly say `NOT_CERTIFIED`. Full Gate 2 fault probes,
 Gate 3 branch/fence replay and reviewed chain, and Gate 4's three supervised
 dates/lifecycle/disarm coverage still need formal qualification. The old gate
