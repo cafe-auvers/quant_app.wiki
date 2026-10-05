@@ -69,15 +69,17 @@ entries. Rejected attempts now retain their reason. All risk/broker guards
 remain in place. Shared ORB settings, mobile membership writes and execution
 still use Supabase PostgreSQL; the app does not use TiDB.
 
-The separate web service runs `04bffd4f6a2f44eddb4c0f822db2c4c9cd3664b2`
+The separate web service now runs `d0e1d014d9b528eda093916188fa9b1a3f6f47b1` ([PR #145](https://github.com/cafe-auvers/quant_app/pull/145)), deployed at 06:04 KST on 2026-10-06. It retains the last Yahoo price, estimated P&L and distance to the stop while stale, with explicit labels and observation time; the normal minute refresh replaces them. 192 web tests passed. Canonical read-only API and HTTPS assets passed, and the PC processes and configuration were preserved. The pending PC activation helper must be rebound to preserve this latest web source before activation.
+
+The preceding web release was `04bffd4f6a2f44eddb4c0f822db2c4c9cd3664b2`
 (PR #144, including the NAV/risk display from PR #143 and earlier PR #138/#139/#140/#141). At 05:29 KST on 2026-10-06, a web-only update added explicit Buy Today re-entry from a fully reconciled Closed card. Existing NAV/risk/allocation metrics remain available. The PC executor remains approved `3a7c14fe9cc269a2590f825e88aacafac7d98a21`; processes, credentials, configuration and the live-control value were preserved. The session fence rolls forward after market close, so Live Trading must be armed for the next session. The combined PC Re-enter control/CURV correction at `04bffd4f6a2f44eddb4c0f822db2c4c9cd3664b2` is prepared and pending exact-release approval and activation; it supersedes the earlier unactivated CURV-only 0f15aa7b packet and preserves the current web source. No test trade or production Buy Today intent was submitted. Supabase is still canonical; no TiDB is required. [Buy Board details](Buy-Board-and-Kanban-States). The far-right header remains one row: `Open in Xm` before opening,
 then `Close in Xm` during trading. Cancel Sell All now withdraws an unsubmitted
 exit in premarket or regular hours and preserves the holding and stop.
 A SELL identity, reservation, working/ambiguous order or unresolved cancel
 prevents withdrawal. No broker order is submitted or cancelled by that edit.
 The web-only deployment preserved the running, armed PC executor and its
-configuration. The same SHA is now approved and ACTIVE as the PC executor,
-with Live Trading enabled/effective as recorded above.
+configuration. The PC remains approved and ACTIVE on `3a7c14fe`; the display
+deployment does not change its manual arming or session fences.
 
 
 The 02:04 KST web-only deployment on 2026-10-06 also includes the ORB display
@@ -85,7 +87,8 @@ correction (PR #139) and stage-specific Buy Board details (PR #140). Cards and
 detail sheets show stock/share totals, target or held quantities, entry plan,
 planned/active stop, sellable shares, average entry, working exit quantities,
 retry/block reasons and estimated P&L. Price source, KST observation time and
-age are explicit; Yahoo is indicative, and stale prices do not produce P&L.
+age are explicit; Yahoo is indicative. Initially stale prices did not produce P&L;
+the 06:04 KST display update now retains those numeric estimates with a stale label.
 Snapshots and canonical projections are reused without additional SQL queries,
 quote polling or broker calls. At 02:06 KST the PC remained ACTIVE on c106449c
 with live execution enabled/effective; its processes and configuration were

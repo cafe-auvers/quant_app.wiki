@@ -84,8 +84,10 @@ identified. Cards and detail sheets show the same stage facts:
 
 Prices reuse existing Monitor or PC observations. The source, KST timestamp,
 age and stale status are visible. Yahoo prices are indicative, not execution
-permission. Estimated P&L and distance to stop require a dated observation
-within the display freshness threshold; actual KIS execution gates are unchanged.
+permission. The last valid price, estimated P&L and distance to stop remain
+visible when stale, with a `stale` label and the original observation time.
+The normal minute refresh replaces them when a later quote arrives, including
+after a failed poll. Actual KIS execution freshness gates are unchanged.
 
 
 ## Current-session ORB and feed feedback
@@ -208,4 +210,6 @@ requested. Missing, earlier or inconsistent evidence still blocks. An unresolved
 submit, replace or in-flight requested cancel always blocks. This check retains
 the original command and order records; it does not retry or send a cancel.
 
-Current deployment: mobile/web `04bffd4f6a2f44eddb4c0f822db2c4c9cd3664b2` ([PR #144](https://github.com/cafe-auvers/quant_app/pull/144)) at 05:29 KST on 2026-10-06. The update retained NAV/risk/allocation details and added explicit re-entry after a fully reconciled exit. The real Closed-card read-only preflight and served HTTPS assets passed. No real re-entry intent/order was created during verification. 148 focused checks, 12 mobile browser checks and 3,428 full-suite tests passed (7 skipped). The PC remains on approved `3a7c14fe9cc269a2590f825e88aacafac7d98a21`; its processes, configuration and live-control value were preserved. After market close, the control remains armed for October 5 and must be re-armed for the October 6 session. The new PC Re-enter control and CURV executor correction are prepared together at `04bffd4f6a2f44eddb4c0f822db2c4c9cd3664b2`, pending exact-release review and activation; this supersedes the earlier unactivated CURV-only `0f15aa7b` packet. The PC activation workflow preserves the current web source.
+Re-entry deployment: mobile/web `04bffd4f6a2f44eddb4c0f822db2c4c9cd3664b2` ([PR #144](https://github.com/cafe-auvers/quant_app/pull/144)) at 05:29 KST on 2026-10-06. The update retained NAV/risk/allocation details and added explicit re-entry after a fully reconciled exit. The real Closed-card read-only preflight and served HTTPS assets passed. No real re-entry intent/order was created during verification. 148 focused checks, 12 mobile browser checks and 3,428 full-suite tests passed (7 skipped). The PC remains on approved `3a7c14fe9cc269a2590f825e88aacafac7d98a21`; its processes, configuration and live-control value were preserved. After market close, the control remains armed for October 5 and must be re-armed for the October 6 session. The new PC Re-enter control and CURV executor correction are prepared together at `04bffd4f6a2f44eddb4c0f822db2c4c9cd3664b2`, pending exact-release review and activation; this supersedes the earlier unactivated CURV-only `0f15aa7b` packet. The PC activation workflow preserves the current web source.
+
+Current mobile/web deployment: `d0e1d014d9b528eda093916188fa9b1a3f6f47b1` ([PR #145](https://github.com/cafe-auvers/quant_app/pull/145)) at 06:04 KST on 2026-10-06. The display now retains numeric Yahoo estimates while stale. 192 web tests passed, including 320/390/820px views, failed-poll retention and automatic minute refresh. HTTPS assets and the canonical read-only API passed. The PC executor remains on approved `3a7c14fe`; its process identities, credentials, configuration and live control were preserved. Before activating the separately pending `04bffd4f` PC release, refresh its supervisor's web-source preservation binding to this current web release; the original activation helper expects the older web source and will refuse.
