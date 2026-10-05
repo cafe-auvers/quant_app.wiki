@@ -111,3 +111,33 @@ trade/quote, invalid timestamp/ask, or excessive evaluation lag. The combined
 fix preserves fresh observations and identifies the failed gate. It keeps the
 3-second trade/quote policy and 1-second queue budget; quiet symbols may still
 block tomorrow. An indicative Monitor price never authorizes an order.
+
+## CURV sparse opening history (fix prepared)
+
+The actual October 5 KIS CURV chart starts at 09:43 ET, even when a second
+page reaches the previous session. The 1m/5m opening windows contain no
+returned minute bars; the 09:30–10:00 window contains eleven, with low $2.48
+and high $2.51. The application required an exact 09:30 bar for every window,
+so it also blocked this calculable 30m range. This proves what KIS returned,
+not independently whether exchange trades occurred earlier.
+
+[PR #142](https://github.com/cafe-auvers/quant_app/pull/142), exact source
+`0f15aa7b4d3e321d35f74409d250ee30b725cb15`, accepts sparse KIS ranges only
+when local-time history reaches before the open and beyond the window,
+contains no invalid rows, and its opening-row digest still matches. Cache
+persistence is atomic and resampling retains the evidence. Explicit New York
+timestamps prevent a late local bar being guessed to be a UTC opening bar.
+Empty or unproven windows remain unavailable; all blocked automatic windows
+receive an explanation. The 5m label 09:40 is the bin containing the first
+actual 09:43 minute.
+
+Actual-response replay calculates CURV's 30m range, but its saved $2.52
+breakout is above the $2.51 high, so the passive entry zone remains rejected.
+No threshold change, forced entry or broker mutation was made. The isolated
+PC stage and local full suite passed (3,363 tests, 7 skipped). MySQL metadata
+insert/update/read checks used a temporary table, which was removed.
+
+This new executor release is **not activated**; it awaits exact-release
+review and a supervised PC restart. The approved 3a7c14fe PC/web source
+continues running. Supabase remains canonical and PC MySQL remains the cache;
+this correction adds no TiDB dependency.
