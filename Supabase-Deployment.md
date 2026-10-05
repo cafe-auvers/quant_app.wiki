@@ -69,8 +69,8 @@ entries. Rejected attempts now retain their reason. All risk/broker guards
 remain in place. Shared ORB settings, mobile membership writes and execution
 still use Supabase PostgreSQL; the app does not use TiDB.
 
-The separate web service runs `3a7c14fe9cc269a2590f825e88aacafac7d98a21`
-(PR #141, including PR #138/#139/#140). The far-right header remains one row: `Open in Xm` before opening,
+The separate web service runs `dfd80c1d62b949826a1107f04b20df469cc3f98f`
+(PR #143, including PR #138/#139/#140/#141). At 04:39 KST on 2026-10-06, a web-only update added account NAV, selected risk budget, planned/held allocation and estimated stop-loss risk as percentages of NAV with dollars. It uses the PC's existing account-matched equity snapshot and adds no broker calls. The PC executor remains approved `3a7c14fe9cc269a2590f825e88aacafac7d98a21`. Its process identities and configuration were preserved; Live Trading remained enabled/effective at 04:39:59 KST. The CURV executor correction 0f15aa7b remains pending review and activation; its prepared workflow preserves this web display source. [Buy Board details](Buy-Board-and-Kanban-States). The far-right header remains one row: `Open in Xm` before opening,
 then `Close in Xm` during trading. Cancel Sell All now withdraws an unsubmitted
 exit in premarket or regular hours and preserves the holding and stop.
 A SELL identity, reservation, working/ambiguous order or unresolved cancel
